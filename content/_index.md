@@ -132,13 +132,25 @@ sections:
 
                 <div class="publication-item" style="margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid #e5e7eb;">
                   <p style="line-height:1.55; color:#111827;">
-                    <strong>Muhammad Adil</strong>, Mamoon S, Zakir A, Manzoor MA, Lian Z (2020).
-                    <a href="#" target="_blank" rel="noopener" style="text-decoration:underline;">Multi scale-adaptive super-resolution person re-identification using GAN</a>.
-                    <em>IEEE Access</em>.
+                    <strong>Muhammad Adil</strong>, Patrick J. Clemins, Andrew W. Schroth, Panagiotis D. Oikonomou, Donna M. Rizzo, Peter D. F. Isles, Xiaohan Zhang, Kareem I. Hannoun, Scott Turnbull, Noah B. Beckage, Asim Zia, Safwan Wshah (2026).
+                    <a href="https://ieeexplore.ieee.org/abstract/document/11361021" target="_blank" rel="noopener" style="text-decoration:underline;">From Remote Sensing to Multiple Time-Horizons Forecasts: Transformers Model for CyanoHAB Intensity in Lake Champlain</a>.
+                    <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 19, 6728-6750</em>.
                   </p>
                   <div class="pub-actions">
-                    <a href="/uploads/adil2020_gan.bib" title="Download BibTeX citation"><span aria-hidden="true">📄</span><span>CITE</span></a>
-                    <a href="https://ieeexplore.ieee.org/abstract/document/9195535" target="_blank" rel="noopener" title="View article on IEEE Xplore"><span aria-hidden="true">🔗</span><span>URL</span></a>
+                    <a href="/publication/cyanohab-transformers/cite.bib" title="Download BibTeX citation"><span aria-hidden="true">📄</span><span>CITE</span></a>
+                    <a href="https://ieeexplore.ieee.org/abstract/document/11361021" target="_blank" rel="noopener" title="View article on IEEE Xplore"><span aria-hidden="true">🔗</span><span>URL</span></a>
+                  </div>
+                </div>
+
+                <div class="publication-item" style="margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid #e5e7eb;">
+                  <p style="line-height:1.55; color:#111827;">
+                    Asim Zia, Patrick J. Clemins, <strong>Muhammad Adil</strong>, Andrew Schroth, Donna Rizzo, Panagiotis D. Oikonomou, Safwan Wshah (2026).
+                    <a href="https://www.mdpi.com/2073-4441/18/1/79" target="_blank" rel="noopener" style="text-decoration:underline;">Machine-Learned Emulators for Teleconnection Discovery and Uncertainty Quantification in Coupled Human-Natural Systems</a>.
+                    <em>Water, 18(1), 79</em>.
+                  </p>
+                  <div class="pub-actions">
+                    <a href="/publication/teleconnection-emulators/cite.bib" title="Download BibTeX citation"><span aria-hidden="true">📄</span><span>CITE</span></a>
+                    <a href="https://www.mdpi.com/2073-4441/18/1/79" target="_blank" rel="noopener" title="View article in Water"><span aria-hidden="true">🔗</span><span>URL</span></a>
                   </div>
                 </div>
               </div>
