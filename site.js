@@ -66,3 +66,31 @@ window.addEventListener('popstate', showSection);
 document.documentElement.classList.add('enhanced');
 showSection();
 
+
+// Use each rail's existing arrows so wheel and keyboard navigation stay in sync.
+function enableWheelSteps(surface, back, forward) {
+  let distance = 0;
+  let lastEvent = -Infinity;
+  let lastStep = -Infinity;
+  surface.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !event.cancelable ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+    const button = event.deltaY > 0 ? forward : back;
+    if (button.disabled) return;
+    event.preventDefault();
+    const now = event.timeStamp;
+    if (now - lastEvent > 180 || Math.sign(distance) !== Math.sign(event.deltaY)) distance = 0;
+    lastEvent = now;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? surface.clientHeight : 1;
+    distance += event.deltaY * unit;
+    if (Math.abs(distance) >= 32 && now - lastStep >= 220) {
+      button.click();
+      lastStep = now;
+      distance = 0;
+    }
+  }, {passive:false});
+}
+const yearsRail = document.querySelector('.year-track').parentElement;
+enableWheelSteps(yearsRail, yearsRail.querySelector('[data-step="-1"]'), yearsRail.querySelector('[data-step="1"]'));
+enableWheelSteps(document.querySelector('#feature-cards'), document.querySelector('#feature-prev'), document.querySelector('#feature-next'));
+enableWheelSteps(document.querySelector('#project-cards'), document.querySelector('#prev-projects'), document.querySelector('#next-projects'));
