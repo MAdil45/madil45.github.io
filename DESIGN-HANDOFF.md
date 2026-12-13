@@ -1,4 +1,12 @@
-# Website design handoff · December 12, 2026
+# Website design handoff · December 13, 2026
+
+## Next session — homepage concepts
+
+Start with the user's new ideas and the current Home view at desktop and phone widths. The current design is the published baseline. Explore alternatives locally before publishing a selected direction.
+
+The workspace remote is `MAdil45/madil1`. The live root site deploys from `MAdil45/madil45.github.io`; pushing only to the workspace remote updates the project site. The independent `MAdil45/globe-portfolio-template` has its own demo and fictional content. The root repository's `homepage-before-globe-2026-12-13` tag preserves the earlier academic homepage.
+
+The latest release includes a globe favicon and wheel controls for Featured Research, the research year rail, and Projects. The live portfolio and template passed Chrome checks at 1440 px and 390 px (mobile emulation), including favicon loading, featured details, wheel navigation, and horizontal overflow. Local Projects design experiments are separate from the published carousel.
 
 ## Home overview and featured work · December 13
 
