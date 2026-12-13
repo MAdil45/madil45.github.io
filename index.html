@@ -59,9 +59,10 @@
           <div id="earth-map"></div>
         </div>
         <nav aria-label="Sections">
-          <a href="#about" style="--angle: -29deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-person"></use></svg>About</a>
-          <a href="#research" style="--angle: 0deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-flask"></use></svg>Research</a>
-          <a href="#projects" style="--angle: 29deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layers"></use></svg>Projects</a>
+          <a href="#about" style="--angle: -42deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-person"></use></svg>About</a>
+          <a href="#research" style="--angle: -14deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-flask"></use></svg>Research</a>
+          <a href="#projects" style="--angle: 14deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layers"></use></svg>Projects</a>
+          <a href="#workshops" style="--angle: 42deg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-degree"></use></svg>Workshops</a>
         </nav>
       </div>
       <div class="map-tools" hidden>
@@ -198,29 +199,53 @@
           <nav class="kind-filter" aria-label="Research type"></nav>
         </div>
       </section>
-      <section id="projects" aria-labelledby="projects-title">
+      <section id="projects" class="collection-panel" aria-labelledby="projects-title">
         <p class="byline">Muhammad Adil</p>
         <h2 id="projects-title">Projects</h2>
         <p class="collection-intro">Explore the tools I build to work with satellite imagery, forecast change, and solve everyday computing problems.</p>
         <div class="collection-browser">
           <div class="collection-bar">
-            <button id="project-filter-toggle" aria-expanded="false" aria-controls="project-filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Filters <span aria-hidden="true">⌄</span></button>
+            <button id="project-filter-toggle" class="collection-filter-toggle" aria-expanded="false" aria-controls="project-filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Filters <span aria-hidden="true">⌄</span></button>
             <span id="project-count" role="status"></span>
             <div>
               <button id="prev-projects" aria-label="Scroll to earlier cards" aria-controls="project-cards">←</button>
               <button id="next-projects" aria-label="Scroll to later cards" aria-controls="project-cards">→</button>
             </div>
           </div>
-          <div id="project-filters" inert>
+          <div id="project-filters" class="collection-filters" inert>
             <div class="drawer-clip"><div class="drawer-surface">
-              <div class="collection-filter"><label for="project-search">Search</label><input id="project-search" type="search" placeholder="Search project titles" autocomplete="off"></div>
+              <div class="collection-filter"><label for="project-search">Search</label><input id="project-search" class="collection-search" type="search" placeholder="Search project titles" autocomplete="off"></div>
               <div class="collection-filter" data-filter="year"></div>
               <div class="collection-filter" data-filter="category"></div>
             </div></div>
           </div>
-          <div id="project-cards" aria-label="Project cards" role="group"></div>
+          <div id="project-cards" class="collection-cards" aria-label="Project cards" role="group"></div>
         </div>
-        <article id="project-preview" aria-label="Project preview"></article>
+        <article id="project-preview" class="collection-preview" aria-label="Project preview"></article>
+      </section>
+      <section id="workshops" class="collection-panel" aria-labelledby="workshops-title">
+        <p class="byline">Muhammad Adil</p>
+        <h2 id="workshops-title">Workshops</h2>
+        <p class="collection-intro">Explore hands-on workshops in hydrology and machine learning.</p>
+        <div class="collection-browser">
+          <div class="collection-bar">
+            <button id="workshop-filter-toggle" class="collection-filter-toggle" aria-expanded="false" aria-controls="workshop-filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Filters <span aria-hidden="true">⌄</span></button>
+            <span id="workshop-count" role="status"></span>
+            <div>
+              <button id="prev-workshops" aria-label="Scroll to earlier cards" aria-controls="workshop-cards">←</button>
+              <button id="next-workshops" aria-label="Scroll to later cards" aria-controls="workshop-cards">→</button>
+            </div>
+          </div>
+          <div id="workshop-filters" class="collection-filters" inert>
+            <div class="drawer-clip"><div class="drawer-surface">
+              <div class="collection-filter"><label for="workshop-search">Search</label><input id="workshop-search" class="collection-search" type="search" placeholder="Search workshop titles" autocomplete="off"></div>
+              <div class="collection-filter" data-filter="year"></div>
+              <div class="collection-filter" data-filter="category"></div>
+            </div></div>
+          </div>
+          <div id="workshop-cards" class="collection-cards" aria-label="Workshop cards" role="group"></div>
+        </div>
+        <article id="workshop-preview" class="collection-preview" aria-label="Workshop preview"></article>
       </section>
     </div>
   </main>

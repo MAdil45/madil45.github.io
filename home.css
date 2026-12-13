@@ -123,7 +123,7 @@
 :root[data-dark] .home-link:hover,:root[data-dark] .imagery-credit div { background:var(--surface) }
 :root[data-dark] :focus-visible { outline-color:var(--accent) }
 :root[data-dark] #intro .feature-card img { background:var(--surface) }
-:root[data-dark] :is(#about,#research,#projects) {
+:root[data-dark] :is(#about,#research,.collection-panel) {
   color-scheme:light; --ink:#183025; --muted:#405a49; color:var(--ink)
 }
 [data-color=black] { --swatch:#000 }

@@ -1,25 +1,24 @@
-(() => {
-  const section = document.querySelector('#projects');
-  const track = section.querySelector('#project-cards');
-  const preview = section.querySelector('#project-preview');
-  const previous = section.querySelector('#prev-projects');
-  const next = section.querySelector('#next-projects');
+function initializeCollection(noun, records) {
+  const section = document.getElementById(noun + 's');
+  const track = section.querySelector('.collection-cards');
+  const preview = section.querySelector('.collection-preview');
+  const previous = section.querySelector('#prev-' + section.id);
+  const next = section.querySelector('#next-' + section.id);
   const labels = {
     geos2py: ['Tools', 'Data'], chla: ['Models', 'Analysis', 'Data'],
     emulators: ['Models', 'Analysis', 'Visualization'], sound: ['Tools', 'Visualization'],
     usage: ['Tools'], landsat: ['Tools', 'Data'], energy: ['Forecasting', 'Models', 'Analysis'],
     diabetes: ['Models', 'Analysis'], face: ['Models', 'Visualization'], emoji: ['Models']
   };
-  const records = [...projects].sort((a,b) => Number(b.id === 'geos2py') - Number(a.id === 'geos2py'));
   const years = records.map(p => p.year);
   const options = {
     year: Array.from({length: Math.max(...years) - Math.min(...years) + 1}, (_,i) => String(Math.max(...years) - i)),
-    category: ['Tools', 'Forecasting', 'Models', 'Data', 'Analysis', 'Visualization']
+    category: ['Tools', 'Forecasting', 'Models', 'Data', 'Analysis', 'Visualization'].filter(category => records.some(p => labels[p.id]?.includes(category)))
   };
   const filters = {year: 'All', category: 'All'};
-  const search = section.querySelector('#project-search');
-  const toggle = section.querySelector('#project-filter-toggle');
-  const drawer = section.querySelector('#project-filters');
+  const search = section.querySelector('.collection-search');
+  const toggle = section.querySelector('.collection-filter-toggle');
+  const drawer = section.querySelector('.collection-filters');
   toggle.addEventListener('click', () => {
     const open = drawer.inert;
     drawer.inert = !open;
@@ -39,11 +38,11 @@
     for (const card of track.querySelectorAll('.project-card')) card.setAttribute('aria-pressed', String(card.dataset.project === p?.id));
     if (!p) {
       preview.innerHTML = '<div class="collection-empty"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><strong>' +
-        (hasMatches ? 'Select a project to preview</strong><span>Choose a card for its summary, keywords, and links.</span>' :
-        'No matching projects</strong><button class="clear-filters">Clear filters</button>') + '</div>';
+        (hasMatches ? 'Select a ' + noun + ' to preview</strong><span>Choose a card for its summary, keywords, and links.</span>' :
+        'No matching ' + noun + 's</strong><button class="clear-filters">Clear filters</button>') + '</div>';
       return;
     }
-    const links = p.repo ? [['Open Project', 'https://github.com/MAdil45/' + p.repo], p.resource, p.extra] : [p.resource, p.extra];
+    const links = p.repo ? [[noun === 'workshop' ? 'Workshop repository' : 'Open Project', 'https://github.com/MAdil45/' + p.repo], p.resource, p.extra] : [p.resource, p.extra];
     const keywords = p.keywords;
     preview.innerHTML = '<div class="collection-detail"><div><small>' + p.year + ' · ' + p.kind + '</small><h3>' + p.title + '</h3><p>' + p.purpose + ' ' + (p.id === 'geos2py' ? '' : p.output) + '</p><ul aria-label="Keywords">' +
       keywords.map(k => '<li>' + k + '</li>').join('') + '</ul><div class="project-links">' +
@@ -59,7 +58,7 @@
     sound: 'Control desktop audio and monitor levels.',
     chla: 'Estimate chlorophyll-a from satellite reflectance.',
     usage: 'Track usage limits and reset times.',
-    emulators: 'Approximate a water-system simulator.',
+    emulators: 'Model chlorophyll-a and trophic state in Missisquoi Bay.',
     landsat: 'Map surface temperatures from Landsat imagery.',
     energy: 'Forecast hourly electricity demand.',
     diabetes: 'Model diabetes risk from clinical measurements.',
@@ -71,7 +70,7 @@
     card.className = 'project-card feature-card';
     card.dataset.project = p.id;
     card.setAttribute('aria-label', 'Preview ' + p.title);
-    card.setAttribute('aria-controls', 'project-preview');
+    card.setAttribute('aria-controls', preview.id);
     const thumb = '<span class="project-thumb thumb-' + p.id + '">' +
       (p.image ? '<img alt="" src="' + imagePath(p) + '">' : '<i aria-hidden="true">' + p.mark + '</i>') + '</span>';
     card.innerHTML = '<span class="feature-front">' + thumb + '<strong>' + p.title + '</strong></span>' +
@@ -113,7 +112,7 @@
     const query = search.value.trim().toLowerCase();
     const matches = records.filter(p => p.title.toLowerCase().includes(query) && (filters.year === 'All' || String(p.year) === filters.year) &&
       (filters.category === 'All' || (labels[p.id] || []).includes(filters.category)));
-    section.querySelector('#project-count').textContent = matches.length + (matches.length === 1 ? ' project' : ' projects');
+    section.querySelector('[role="status"]').textContent = matches.length + ' ' + noun + (matches.length === 1 ? '' : 's');
     track.replaceChildren(...matches.map(makeCard));
     pageSize = 0;
     groupCards();
@@ -180,4 +179,7 @@
     }
   });
   filterCards();
-})();
+}
+
+initializeCollection('project', [...projects].sort((a,b) => Number(b.id === 'geos2py') - Number(a.id === 'geos2py')));
+initializeCollection('workshop', workshops);

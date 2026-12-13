@@ -291,7 +291,7 @@ main { position: relative; }
   .about-open nav a[href="#about"]::before { animation: node-light .9s; }
   .planet, .orbit::before, .orbit nav a { transition: transform var(--panel-motion); }
   .enhanced #intro:not([hidden]), .enhanced .about-open #about { animation: profile-in var(--panel-motion) both; }
-  .enhanced .research-open #research, .enhanced .research-open #projects { animation: research-in var(--panel-motion) both; }
+  .enhanced .research-open #research, .enhanced .research-open .collection-panel { animation: research-in var(--panel-motion) both; }
   .interests { --beat: 1s; --start: .8s; }
   .education { --beat: 1.65s; --start: 1.15s; }
   .about-open .timeline li {

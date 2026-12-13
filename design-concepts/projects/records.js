@@ -27,15 +27,6 @@ const projects = [
     resource: ['Run the widget', '#run']
   },
   {
-    id: 'emulators', keywords: ['Hydrology', 'Emulation', 'Partial dependence'],
-    artifact: 'Simulator response plots', year: 2026, title: 'Training ML emulators', kind: 'Workshop', mark: 'ƒ(x)',
-    repo: 'training-ml-emulators', purpose: 'Follow the CIROH workshop on training machine-learning models to approximate a coupled water-system simulator.',
-    output: 'Compare model predictions with simulator output, rank influential inputs, and explore partial dependence plots in the worked examples.',
-    image: 'emulators', caption: 'Random forest predictions compared with simulator output in the workshop notebook.',
-    resource: ['Workshop notebook', 'DevCon_Emulators_BestModel_PDPs.ipynb'],
-    extra: ['Related paper', 'https://doi.org/10.3390/w18010079']
-  },
-  {
     id: 'geos2py', keywords: ['Sentinel-2', 'Imagery access', 'Python'],
     artifact: 'Imagery-access workflow', year: 2024, title: 'GeoS2Py', kind: 'In development', mark: 'S2',
     purpose: 'A Python tool in development for selecting and downloading Sentinel-2 imagery for an area of interest.',
@@ -81,5 +72,17 @@ const projects = [
     repo: 'emoji_prediction_using_LSTM', purpose: 'Predict an emoji for a short sentence using pretrained word embeddings and an LSTM.',
     output: 'The notebook prints test sentences alongside their predicted emojis. Inspect the labeled examples in the accompanying CSV.',
     resource: ['Open notebook', 'text_to_emoji.ipynb'], extra: ['Training examples', 'emoji_data.csv']
+  }
+];
+
+const workshops = [
+  {
+    id: 'emulators', keywords: ['Hydrology', 'Emulation', 'Partial dependence'],
+    artifact: 'Simulator response plots', year: 2026, title: 'Training ML emulators', kind: 'CIROH DevCon', mark: 'ƒ(x)',
+    repo: 'training-ml-emulators', purpose: 'Train random forest, LightGBM, and XGBoost emulators on simulations of Missisquoi Bay, Lake Champlain. Predict mean surface chlorophyll-a and classify the bay’s trophic state across climate and phosphorus-management scenarios.',
+    output: 'Evaluate predictions on held-out simulations, rank influential inputs, and use bootstrapped partial dependence plots to see how consistently the models respond to changes in those inputs.',
+    image: 'emulators', caption: 'Random forest predictions compared with simulator output in the workshop notebook.',
+    resource: ['Workshop notebook', 'DevCon_Emulators_BestModel_PDPs.ipynb'],
+    extra: ['Related paper', 'https://doi.org/10.3390/w18010079']
   }
 ];

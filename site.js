@@ -16,7 +16,7 @@ function showSection() {
   }
   main.classList.toggle('home-open', next.id === 'intro');
   main.classList.toggle('about-open', next.id === 'about');
-  main.classList.toggle('research-open', next.id === 'research' || next.id === 'projects');
+  main.classList.toggle('research-open', next.id === 'research' || next.classList.contains('collection-panel'));
   currentPanel = next;
 }
 
@@ -31,7 +31,7 @@ function clickSection(event) {
   event.preventDefault();
   navigate(link);
   if (link === homeLink) window.scrollTo(0, 0);
-  if (matchMedia('(max-width: 700px)').matches && (link === aboutLink || link.hash === '#research' || link.hash === '#projects')) {
+  if (matchMedia('(max-width: 700px)').matches && (link === aboutLink || link.hash === '#research' || currentPanel.classList.contains('collection-panel'))) {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     currentPanel.scrollIntoView({behavior, block: 'start'});
   }
@@ -93,4 +93,6 @@ function enableWheelSteps(surface, back, forward) {
 const yearsRail = document.querySelector('.year-track').parentElement;
 enableWheelSteps(yearsRail, yearsRail.querySelector('[data-step="-1"]'), yearsRail.querySelector('[data-step="1"]'));
 enableWheelSteps(document.querySelector('#feature-cards'), document.querySelector('#feature-prev'), document.querySelector('#feature-next'));
-enableWheelSteps(document.querySelector('#project-cards'), document.querySelector('#prev-projects'), document.querySelector('#next-projects'));
+for (const panel of document.querySelectorAll('.collection-panel')) {
+  enableWheelSteps(panel.querySelector('.collection-cards'), panel.querySelector('#prev-' + panel.id), panel.querySelector('#next-' + panel.id));
+}
