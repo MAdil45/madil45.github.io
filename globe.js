@@ -4,10 +4,16 @@
   const planet = container.parentElement;
   const tools = document.querySelector('.map-tools');
   const imageryCredit = tools.querySelector('.imagery-credit');
+  const mapDataCredit = tools.querySelector('.map-data-credit');
+  const sentinelCredit = tools.querySelector('#sentinel-credit');
+  const vermontCredit = tools.querySelector('#vermont-credit');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const home = [-110, 19];
   const regionZoom = 4;
   const detailZoom = 7;
+  const labelZoom = 4;
+  const aerialZoom = 12;
+  const vermontBounds = [-73.48, 42.71, -71.43, 45.04];
   const main = document.querySelector('main');
 
   function onRightSideClick(resume) {
@@ -37,6 +43,7 @@
   const style = {
     version: 8,
     projection: {type: 'globe'},
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources: {
       earth: {type: 'raster', tiles: ['earth://{z}/{x}/{y}'], tileSize: 512, maxzoom: 3}
     },
@@ -47,7 +54,7 @@
   try {
     map = new maplibregl.Map({
       container, style, center: home, zoom: minimumZoom(), minZoom: minimumZoom(),
-      maxZoom: 15, maxPitch: 0, dragRotate: false, touchPitch: false,
+      maxZoom: 19, maxPitch: 0, dragRotate: false, touchPitch: false,
       attributionControl: false, canvasContextAttributes: {antialias: true}
     });
   } catch {
@@ -133,7 +140,66 @@
     map.addLayer({
       id: 'shoreline', type: 'raster', source: 'shoreline', minzoom: detailZoom,
       paint: {'raster-opacity': ['interpolate', ['linear'], ['zoom'], detailZoom, 0, detailZoom + 1, 1]}
+    }, map.getLayer('street-lines') ? 'street-lines' : undefined);
+  }
+
+  function addVermontImagery() {
+    map.addSource('vermont', {
+      type: 'raster', tileSize: 256, minzoom: aerialZoom, maxzoom: 20,
+      bounds: vermontBounds,
+      tiles: ['https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/IMG_VCGI_CLR_WM_CACHE/ImageServer/tile/{z}/{y}/{x}']
     });
+    map.addLayer({
+      id: 'vermont', type: 'raster', source: 'vermont', minzoom: aerialZoom,
+      paint: {'raster-opacity': ['interpolate', ['linear'], ['zoom'], aerialZoom, 0, aerialZoom + 1, 1]}
+    }, map.getLayer('street-lines') ? 'street-lines' : undefined);
+  }
+
+  function addMapLabels() {
+    map.addSource('map-labels', {type: 'vector', url: 'https://tiles.openfreemap.org/planet'});
+    map.addLayer({
+      id: 'street-lines', type: 'line', source: 'map-labels', 'source-layer': 'transportation', minzoom: 13,
+      filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service']]],
+      layout: {'line-cap': 'round', 'line-join': 'round'},
+      paint: {
+        'line-color': '#fff2cf',
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 16, 0.65],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.75, 19, 3]
+      }
+    });
+
+    function addLabels(id, sourceLayer, minzoom, size, options = {}, filter = ['all']) {
+      map.addLayer({
+        id, type: 'symbol', source: 'map-labels', 'source-layer': sourceLayer, minzoom, filter,
+        layout: {
+          'text-field': ['coalesce', ['get', 'name'], ['get', 'name:latin']],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': size,
+          ...options
+        },
+        paint: {'text-color': '#fff8e9', 'text-halo-color': '#152b24', 'text-halo-width': 1.4}
+      });
+    }
+
+    addLabels('street-names', 'transportation_name', 13, 12, {'symbol-placement': 'line', 'symbol-spacing': 180});
+    addLabels('local-names', 'place', 9, 12, {},
+      ['in', ['get', 'class'], ['literal', ['village', 'suburb', 'neighbourhood', 'quarter', 'hamlet']]]);
+    addLabels('town-names', 'place', 6, 13, {}, ['==', ['get', 'class'], 'town']);
+    addLabels('city-names', 'place', labelZoom, 15, {}, ['==', ['get', 'class'], 'city']);
+    addLabels('region-names', 'place', labelZoom, 13, {},
+      ['in', ['get', 'class'], ['literal', ['country', 'state']]]);
+    map.setLayerZoomRange('region-names', labelZoom, 8);
+  }
+
+  function inVermontView() {
+    const view = map.getBounds();
+    const [west, south, east, north] = vermontBounds;
+    return view.getWest() <= east && view.getEast() >= west &&
+      view.getSouth() <= north && view.getNorth() >= south;
+  }
+
+  function updateVermontCredit() {
+    vermontCredit.hidden = map.getZoom() <= aerialZoom || !inVermontView();
   }
 
   function updateDetail() {
@@ -142,7 +208,11 @@
     if (!ready) return;
     if (zoom >= regionZoom && !map.getSource('regional')) addRegionalImagery();
     if (zoom >= detailZoom && !map.getSource('shoreline')) addShorelineImagery();
-    imageryCredit.hidden = zoom < detailZoom;
+    if (zoom >= aerialZoom && !map.getSource('vermont')) addVermontImagery();
+    if (zoom >= labelZoom && !map.getSource('map-labels')) addMapLabels();
+    mapDataCredit.hidden = imageryCredit.hidden = zoom < labelZoom;
+    sentinelCredit.hidden = zoom < detailZoom;
+    updateVermontCredit();
     if (imageryCredit.hidden) imageryCredit.open = false;
   }
 
@@ -189,6 +259,7 @@
   });
   map.on('load', () => { ready = true; updateDetail(); syncSpin(); });
   map.on('zoom', updateDetail);
+  map.on('moveend', updateVermontCredit);
   map.on('resize', () => {
     map.setMinZoom(minimumZoom());
     if (mode === 'spinning') map.jumpTo({zoom: minimumZoom()});

@@ -67,9 +67,14 @@
       </div>
       <div class="map-tools" hidden>
         <button type="button" id="resume-earth">Resume globe</button>
+        <a class="map-data-credit" href="https://www.openstreetmap.org/copyright" hidden>© OpenStreetMap</a>
         <details class="imagery-credit" hidden>
-          <summary aria-label="Satellite imagery attribution" title="Satellite imagery attribution">ⓘ</summary>
-          <div><a href="https://cloudless.eox.at/">EOxCloudless</a> by <a href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+          <summary aria-label="Map attribution" title="Map attribution">ⓘ</summary>
+          <div>
+            <p><a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://openmaptiles.org/">OpenMapTiles</a> · Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+            <p id="sentinel-credit" hidden><a href="https://cloudless.eox.at/">EOxCloudless</a> by <a href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+            <p id="vermont-credit" hidden>Aerial imagery by the <a href="https://vcgi.vermont.gov/data-and-programs/imagery-program">Vermont Center for Geographic Information</a></p>
+          </div>
         </details>
       </div>
     </div>

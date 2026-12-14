@@ -287,6 +287,8 @@ main { position: relative; }
   border-radius: .5rem;
   z-index: 2;
 }
+.imagery-credit p { margin: 0; }
+.imagery-credit p + p { margin-top: .4em; }
 @media (prefers-reduced-motion: no-preference) {
   .about-open nav a[href="#about"]::before { animation: node-light .9s; }
   .planet, .orbit::before, .orbit nav a { transition: transform var(--panel-motion); }
