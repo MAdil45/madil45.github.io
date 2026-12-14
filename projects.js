@@ -19,12 +19,12 @@ function initializeCollection(noun, records) {
   const search = section.querySelector('.collection-search');
   const toggle = section.querySelector('.collection-filter-toggle');
   const drawer = section.querySelector('.collection-filters');
-  toggle.addEventListener('click', () => {
-    const open = drawer.inert;
+  function setFiltersOpen(open) {
     drawer.inert = !open;
     section.classList.toggle('filters-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-  });
+  }
+  toggle.addEventListener('click', () => setFiltersOpen(drawer.inert));
   search.addEventListener('input', filterCards);
   let selected;
   const imagePath = p => p.id === 'geos2py' ? 'assets/research/geos2py.webp' : 'design-concepts/projects/media/' + p.image + '.webp';
@@ -170,11 +170,20 @@ function initializeCollection(noun, records) {
     const card = e.target.closest('[data-project]');
     if (card) display(records.find(p => p.id === card.dataset.project), true);
   });
+  function clearFilters() {
+    filters.year = filters.category = 'All';
+    search.value = '';
+    filterCards();
+  }
+  section.addEventListener('sectionleave', () => {
+    selected = null;
+    for (const rail of drawer.querySelectorAll('.filter-rail')) rail.scrollTo({left: 0, behavior: 'instant'});
+    setFiltersOpen(false);
+    clearFilters();
+  });
   preview.addEventListener('click', e => {
     if (e.target.matches('.clear-filters')) {
-      filters.year = filters.category = 'All';
-      search.value = '';
-      filterCards();
+      clearFilters();
       track.querySelector('.project-card')?.focus();
     }
   });

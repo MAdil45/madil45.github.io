@@ -9,6 +9,7 @@ let currentPanel;
 function showSection() {
   const next = panels.find(panel => '#' + panel.id === location.hash) || panels[0];
   if (next === currentPanel) return;
+  currentPanel?.dispatchEvent(new Event('sectionleave'));
   for (const panel of panels) panel.hidden = panel !== next;
   for (const link of [homeLink, ...links]) {
     if (link.hash === '#' + next.id) link.setAttribute('aria-current', 'location');

@@ -214,7 +214,7 @@ main { position: relative; }
   margin: 1.65rem 0 .65rem;
 }
 #about {
-  max-width: 53rem;
+  max-width: 54rem;
   margin-inline: auto;
   padding: clamp(1.2rem, 2.8vw, 2.6rem);
   border: 1px solid #bbcfbf;
@@ -262,14 +262,14 @@ main { position: relative; }
 .timeline li:nth-child(2) { --step: 1; }
 .timeline li:nth-child(3) { --step: 2; }
 .timeline li:nth-child(4) { --step: 3; }
-.interests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
-.interests li { display: grid; place-items: center; text-align: center; padding: .32rem .72rem; background: #e2eee2; border-radius: 2rem; }
+.interests { display: flex; flex-wrap: wrap; gap: .45rem; }
+.interests li { flex: 1 0 max-content; max-width: 100%; display: grid; place-items: center; text-align: center; padding: .32rem .72rem; background: #e2eee2; border-radius: 2rem; }
 .education { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .education li { font-weight: 600; overflow-wrap: break-word; }
 .education small { display: block; margin-top: .28rem; }
 .education small { font-size: .84rem; color: var(--muted); font-weight: 400; }
 @container (max-width: 34rem) {
-  .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .education { grid-template-columns: 1fr; }
 }
 .imagery-credit { position: relative; display: inline-block; vertical-align: middle; }
@@ -290,8 +290,8 @@ main { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   .about-open nav a[href="#about"]::before { animation: node-light .9s; }
   .planet, .orbit::before, .orbit nav a { transition: transform var(--panel-motion); }
-  .enhanced #intro:not([hidden]), .enhanced .about-open #about { animation: profile-in var(--panel-motion) both; }
-  .enhanced .research-open #research, .enhanced .research-open .collection-panel { animation: research-in var(--panel-motion) both; }
+  .enhanced #intro:not([hidden]) { animation: profile-in var(--panel-motion) both; }
+  .enhanced .reading > section:not(#intro):not([hidden]) { animation: research-in var(--panel-motion) both; }
   .interests { --beat: 1s; --start: .8s; }
   .education { --beat: 1.65s; --start: 1.15s; }
   .about-open .timeline li {
